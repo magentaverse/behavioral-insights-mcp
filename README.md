@@ -1,6 +1,6 @@
 # Behavioral Insights MCP
 
-A small, independent AI product prototype exploring how an agent can turn behavioral data into a product experiment. Built with Python and the official Model Context Protocol SDK. It is an AI-assisted portfolio exercise, not a Synerise integration or a production system.
+A small, independent AI product prototype exploring how an agent can turn behavioral data into a product experiment. Built with Python and the official Model Context Protocol SDK. It is an AI-assisted portfolio exercise.
 
 ## Product question
 
