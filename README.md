@@ -56,6 +56,29 @@ For new visitors, 720 viewed a product and 240 added to cart: 33.33% stage conve
 
 No uplift or causal relationship has been established. All counts are synthetic, distinct visitors in a nested ordered funnel. Segment comparisons are descriptive.
 
+## Demo workflow: from signal to product decision
+
+The following walkthrough is a reproducible scenario using the synthetic data above, not a recording of an autonomous agent session.
+
+```mermaid
+flowchart LR
+    A[PM asks a product question] --> B[compare_segments]
+    B --> C[get_funnel]
+    C --> D[propose_experiment]
+    D --> E[Human reviews draft]
+```
+
+| Step | MCP interaction | PM decision |
+| --- | --- | --- |
+| 1. Discover | `compare_segments()` | New visitors convert at 7.0%; investigate their journey first, rather than assuming the segment explains the difference. |
+| 2. Diagnose | `get_funnel(segment)` | Product view → add-to-cart has 66.67% drop-off (480 of 720 viewers). Explore this friction point. |
+| 3. Propose | `propose_experiment(segment)` | Draft a test of clearer product value and delivery information. |
+| 4. Review | No execution tool | Check tracking quality, eligibility, sample size, feasibility and guardrails before approving any separate implementation. |
+
+**Decision brief:** Test whether clearer value and delivery information improves add-to-cart conversion among eligible new visitors. Synthetic baseline: 33.33% of product viewers. Primary metric: add-to-cart conversion; secondary: purchase conversion; guardrails: refunds, complaints and site performance. The hypothesis and decision are separate from the observed data. No target uplift is claimed.
+
+**Next validation:** Compare this workflow against manual funnel analysis using time-to-insight and task accuracy; evaluate whether PMs can correctly distinguish observations from hypotheses.
+
 ## Human-in-the-loop by design
 
 All tools are read-only; the experiment is returned as DRAFT_ONLY. There is deliberately no campaign execution or write tool. A human must review the experiment, eligibility/consent, sample size, feasibility and metrics before any independent implementation. The review flag is informational; the absence of an execution path is the actual safety boundary.
